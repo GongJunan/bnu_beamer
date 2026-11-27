@@ -1,0 +1,145 @@
+% !TEX program = xelatex
+\documentclass[aspectratio=43, 10pt]{beamer}
+
+% ==================== 编码与基础宏包 ====================
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tikz}
+
+% 字体设置：中文宋体，英文/数字 Times New Roman
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimSun}
+\usepackage[UTF8]{ctex}
+
+% ==================== 配色方案 ====================
+\definecolor{themeblue}{RGB}{0, 85, 158}      % 顶栏主色 & 标题框主色
+\definecolor{darkblue}{RGB}{0, 42, 86}        % 底栏深色块 (左右两端)
+\definecolor{midblue}{RGB}{0, 68, 128}        % 底栏中间色块
+\definecolor{accentred}{RGB}{186, 32, 38}     % 警告红 (强调文字)
+\definecolor{subgray}{RGB}{120, 120, 120}     % 灰色字
+
+% 设置 Beamer 全局颜色
+\setbeamercolor{frametitle}{bg=themeblue, fg=white}
+\setbeamercolor{item}{fg=themeblue}
+\setbeamercolor{subitem}{fg=themeblue}
+\setbeamertemplate{navigation symbols}{}       % 关闭右下角导航图标
+
+% 页面左右边距
+\setbeamersize{text margin left=0.7cm, text margin right=0.7cm}
+
+% ==================== 顶部标题栏 ====================
+\setbeamertemplate{frametitle}{%
+	\nointerlineskip
+	\begin{beamercolorbox}[wd=\paperwidth, ht=3.8ex, dp=1.6ex, leftskip=0.6cm]{frametitle}
+		\usebeamerfont{frametitle}\textbf{\insertframetitle}
+	\end{beamercolorbox}%
+}
+
+% ==================== 底部信息栏（三块拼接） ====================
+\setbeamertemplate{footline}{%
+	\leavevmode
+	\hbox{%
+		\begin{beamercolorbox}[wd=.25\paperwidth, ht=2.5ex, dp=1.1ex, center]{foot1}%
+			\usebeamercolor[fg]{foot1}\usebeamerfont{footline}\tiny\insertshortauthor
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.50\paperwidth, ht=2.5ex, dp=1.1ex, center]{foot2}%
+			\usebeamercolor[fg]{foot2}\usebeamerfont{footline}\tiny\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.25\paperwidth, ht=2.5ex, dp=1.1ex, right]{foot3}%
+			\usebeamercolor[fg]{foot3}\usebeamerfont{footline}\tiny\insertshortdate{}\hspace*{2em}\insertframenumber{} / \inserttotalframenumber\hspace*{1.5em}
+		\end{beamercolorbox}%
+	}%
+	\vskip0pt%
+}
+\setbeamercolor{foot1}{bg=darkblue, fg=white}
+\setbeamercolor{foot2}{bg=midblue, fg=white}
+\setbeamercolor{foot3}{bg=darkblue, fg=white}
+
+% ==================== 元信息（在此处填写） ====================
+\title[短标题]{演示文稿的主标题}
+\subtitle{副标题 \quad Subtitle}
+\author[作者名 (单位)]{作者姓名}
+\institute{单位 / 学院\\ 学校名称\\ \url{https://example.com}}
+\date[年份月日]{日期}
+
+% ==================== 自定义命令（可选） ====================
+\newcommand{\highlight}[1]{\textcolor{accentred}{\textbf{#1}}}
+
+% ==================== 正文开始 ====================
+\begin{document}
+	
+	% -------------------------------------------------------------
+	% Page 1: 标题页
+	% -------------------------------------------------------------
+	\begin{frame}[t]
+		\vspace{0.7cm}
+		\centering
+		
+		% 带阴影圆角蓝色大标题框
+		\setbeamercolor{postit}{bg=themeblue, fg=white}
+		\begin{center}
+			\begin{minipage}{0.96\textwidth}
+				\begin{beamerboxesrounded}[shadow=true, lower=postit]{}
+					\centering\vspace{0.35cm}
+					{\Large\textbf{演示文稿的主标题}}\\[4pt]
+					% 若需要副标题可加：{\large 副标题}\\[4pt]
+				\end{beamerboxesrounded}
+			\end{minipage}
+		\end{center}
+		
+		\vspace{0.45cm}
+		{\large 作者姓名}\\[0.35cm]
+		
+		% 参考文献 / 出处信息（可删）
+		{\footnotesize 作者列表, 论文题目, 期刊/会议, 年份.}\\[3pt]
+		{\footnotesize \url{链接}}\\[0.55cm]
+		{\small 日期}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% Page 2: 目录页（可选）
+	% -------------------------------------------------------------
+	\begin{frame}{目录}
+		\tableofcontents
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% Page 3: 正文示例
+	% -------------------------------------------------------------
+	\section{引言}
+	
+	\begin{frame}{页面标题}
+		\begin{itemize}
+			\item 第一点内容
+			\item 第二点内容，可使用 \highlight{强调色}
+			\item 第三点内容
+		\end{itemize}
+		
+		\vspace{0.4cm}
+		\begin{block}{定义 / 定理块}
+			这是一个标准 Beamer block。
+		\end{block}
+	\end{frame}
+	
+	% -------------------------------------------------------------
+	% Page 4: 公式示例
+	% -------------------------------------------------------------
+	\section{方法}
+	
+	\begin{frame}{公式示例}
+		\begin{equation}
+			\dot{x} = f(x), 
+		\end{equation}
+		\begin{itemize}
+			\item 另一条要点
+		\end{itemize}
+	\end{frame}
+	
+\end{document}
